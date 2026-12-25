@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>ABOLYX NFT</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#edf4ff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#4b9dff}
+.tag{color:#70b5ff;font-size:11px}
+.hero{
+ margin-top:30px;padding:25px 20px;border-radius:22px;
+ background:linear-gradient(140deg,#152d50,#10182b 65%,#080d18);
+ border:1px solid #284a75;
+}
+.hero h1{font-size:30px;margin:8px 0}
+.hero p,.muted{color:#9aacc5;font-size:13px;line-height:1.7}
+.btn{
+ background:#287ce0;color:white;border:0;
+ padding:13px 20px;border-radius:12px;
+ font-weight:bold;cursor:pointer;
+}
+.section{margin-top:30px}
+.section h2{font-size:19px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{
+ background:#111c2e;border:1px solid #263c5b;
+ border-radius:17px;overflow:hidden;
+}
+.art{height:125px;display:grid;place-items:center;
+ font-size:55px;background:linear-gradient(135deg,#142c50,#263c66)}
+.cardbody{padding:12px}
+.cardbody h3{font-size:14px;margin:4px 0}
+.cardbody p{font-size:11px;color:#8da5c5}
+.price{color:#72b5ff;font-weight:bold;font-size:12px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#0c1423;border-top:1px solid #263650;
+ display:flex;justify-content:space-around;padding:13px 5px;
+}
+nav button{
+ background:none;border:0;color:#8da5c5;
+ font-size:12px;padding:8px;cursor:pointer
+}
+nav button.active{color:#66adff}
+.page{display:none;padding-bottom:90px}
+.page.active{display:block}
+.profile{
+ text-align:center;background:#111c2e;
+ border:1px solid #263c5b;border-radius:20px;padding:25px
+}
+.avatar{
+ margin:auto;width:75px;height:75px;border-radius:50%;
+ display:grid;place-items:center;background:#193c69;
+ color:#75baff;font-size:32px;font-weight:bold
+}
+.stat{display:flex;justify-content:space-between;
+ border-bottom:1px solid #263650;padding:14px 3px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">ABOLYX <span>NFT</span></div>
+  <div class="tag">DIGITAL COLLECTIBLES</div>
+ </div>
+ <div style="color:#69b1ff">● ONLINE</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="tag">WELCOME TO ABOLYX</div>
+  <h1>Discover<br>Digital Art.</h1>
+  <p>Explore exclusive digital collectibles and build your own collection.</p>
+  <button class="btn" onclick="showPage('collection')">Explore Collection</button>
+ </div>
+ <div class="section">
+  <h2>Featured Collections</h2>
+  <div class="cards">
+   <div class="card">
+    <div class="art">💎</div>
+    <div class="cardbody">
+     <h3>Blue Genesis</h3>
+     <p>Digital Collection</p>
+     <div class="price">ABOLYX EDITION</div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="art">🌌</div>
+    <div class="cardbody">
+     <h3>Dark Universe</h3>
+     <p>Digital Collection</p>
+     <div class="price">ABOLYX EDITION</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="collection" class="page">
+ <div class="section">
+  <h2>My Collection</h2>
+  <p class="muted">Explore the ABOLYX digital gallery.</p>
+  <div class="cards">
+   <div class="card"><div class="art">💠</div><div class="cardbody"><h3>Crystal</h3><p>Genesis Series</p></div></div>
+   <div class="card"><div class="art">🌙</div><div class="cardbody"><h3>Moonlight</h3><p>Dark Series</p></div></div>
+   <div class="card"><div class="art">🔷</div><div class="cardbody"><h3>Blue Diamond</h3><p>Genesis Series</p></div></div>
+   <div class="card"><div class="art">🪐</div><div class="cardbody"><h3>Orbit</h3><p>Space Series</p></div></div>
+  </div>
+  <p class="muted">These are demo artworks, not minted NFTs.</p>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section">
+  <h2>My Profile</h2>
+  <div class="profile">
+   <div class="avatar" id="avatar">A</div>
+   <h2 id="username">ABOLYX USER</h2>
+   <p class="muted" id="userhandle">Telegram Collector</p>
+   <div class="stat"><span>Collections</span><b>0</b></div>
+   <div class="stat"><span>NFT Owned</span><b>0</b></div>
+   <p class="tag">ABOLYX MEMBER</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
+ <button onclick="showPage('collection',this)">◇<br>Collection</button>
+ <button onclick="showPage('profile',this)">◎<br>Profile</button>
+</nav>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+ const u=tg.initDataUnsafe?.user;
+ if(u){
+  document.getElementById('username').textContent=
+   [u.first_name,u.last_name].filter(Boolean).join(' ');
+  document.getElementById('userhandle').textContent=
+   u.username?'@'+u.username:'Telegram User';
+  document.getElementById('avatar').textContent=
+   (u.first_name||'A').charAt(0).toUpperCase();
+ }
+}
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else document.querySelectorAll('nav button')[0].classList.add('active');
+}
+</script>
+</body>
+</html>
